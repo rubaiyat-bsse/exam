@@ -61,27 +61,27 @@ void PrintDFSResult(Graph &G){
     }
 }
 
-void PrintTree(Graph &G){
-    vector<vector<int>> children(G.V);
-    vector<int> roots;
+// void PrintTree(Graph &G){
+//     vector<vector<int>> children(G.V);
+//     vector<int> roots;
 
-    for(int v = 0; v < G.V; v++){
-        int p = parent[v];
-        if(p == -1){
-            roots.push_back(v);
-        }else{
-            children[p].push_back(v);
-        }
-    }
+//     for(int v = 0; v < G.V; v++){
+//         int p = parent[v];
+//         if(p == -1){
+//             roots.push_back(v);
+//         }else{
+//             children[p].push_back(v);
+//         }
+//     }
 
-    for(int r : roots){
-        cout << "Tree rooted at " << r << ":";
-        for(int v : children[r]){
-            cout << " " << v;
-        }
-        cout << endl;
-    }
-}
+//     for(int r : roots){
+//         cout << "Tree rooted at " << r << ":";
+//         for(int v : children[r]){
+//             cout << " " << v;
+//         }
+//         cout << endl;
+//     }
+// }
 
 /*
  PARENTHESIS THEOREM
@@ -93,6 +93,51 @@ void PrintTree(Graph &G){
 
 bool isDescendent(int ancestor, int descendent){
     return dist[ancestor]<dist[descendent] && finish[descendent]<finish[ancestor];
+}
+
+int main() {
+    // Fast I/O
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int V, E;
+    if (!(cin >> V >> E)) return 0;
+    
+    Graph G;
+    initGraph(G, V);
+
+    // Assuming a directed graph here (typical when analyzing general DFS parenthesis structure)
+    for (int i = 0; i < E; i++) {
+        int u, v;
+        cin >> u >> v;
+        G.adjList[u].push_back(v); 
+    }
+
+    // Run DFS to populate dist (discovery) and finish times
+    DFS(G);
+
+    cout << "--- DFS Intervals (discovery/finish times) ---\n";
+    PrintDFSResult(G);
+
+    int Q;
+    if (cin >> Q) {
+        cout << "\n--- Answering " << Q << " queries (u v) ---\n";
+        while (Q--) {
+            int u, v;
+            cin >> u >> v;
+            
+            cout << "Query (" << u << ", " << v << "): ";
+            if (isDescendent(u, v)) {
+                cout << "Vertex " << v << " IS a proper descendent of Vertex " << u << "\n";
+            } else if (isDescendent(v, u)) {
+                cout << "Vertex " << u << " IS a proper descendent of Vertex " << v << "\n";
+            } else {
+                cout << "Neither is a descendent of the other (disjoint intervals)\n";
+            }
+        }
+    }
+
+    return 0;
 }
 
 

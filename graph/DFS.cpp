@@ -26,6 +26,22 @@ void initGlobalArray(int V){
     finish.assign(V, INT_MAX);
 }
 
+void DFS_Visit(int u, Graph &G){
+    color[u] = GREY;
+    timer++;
+    dist[u] = timer;
+
+    for(int v : G.adjList[u]){
+        if(color[v] == WHITE){
+            parent[v] = u;
+            DFS_Visit(v, G);
+        }
+    }
+    color[u] = BLACK;
+    timer++;
+    finish[u] = timer;   
+}
+
 void DFS(Graph &G){
 
     initGlobalArray(G.V);
@@ -65,23 +81,6 @@ void PrintTree(Graph &G){
         cout << endl;
     }
 }
-
-void DFS_Visit(int u, Graph &G){
-    color[u] = GREY;
-    timer++;
-    dist[u] = timer;
-
-    for(int v : G.adjList[u]){
-        if(color[v] == WHITE){
-            parent[v] = u;
-            DFS_Visit(v, G);
-        }
-    }
-    color[u] = BLACK;
-    timer++;
-    finish[u] = timer;   
-}
-
 
 
 int main(){

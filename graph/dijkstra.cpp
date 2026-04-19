@@ -69,6 +69,7 @@ void Dijkstra(Graph &G, int src){
     }
 }
 
+// here v is any vertex
 void printPath(int v){
     if(v == -1) return;      
     printPath(parent[v]); 
@@ -104,6 +105,7 @@ int main(){
         else
             cout << dist[i] << "\n";
     }
+    printPath(4); // the node 4
 
     return 0;
 }

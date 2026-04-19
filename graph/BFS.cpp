@@ -57,13 +57,13 @@ void BFS_adjList(){
 
 vector<int> path;
 
-void PrintPath(int s, int v){
+void BuildPath(int s, int v){
     if(v==s) path.push_back(s);
     else if(parent[v]==-1){
         path.push_back(-1);
     }
     else{
-        PrintPath(s, parent[v]);
+        BuildPath(s, parent[v]);
         path.push_back(v);
     }
 }
@@ -96,7 +96,7 @@ int main(){
     cout << "\nShortest paths from vertex " << source << ":\n";
     for(int i = 0; i<V; i++){
         path.clear();
-        PrintPath(source,i);
+        BuildPath(source,i);
         cout << "Path to " << i << ": ";
         if(path[0] == -1){
             cout << "No path\n";
