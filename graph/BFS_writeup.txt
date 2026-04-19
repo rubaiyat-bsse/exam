@@ -1,0 +1,28 @@
+BFS()
+
+first we take the source/starting vertex s.
+then we put it in a queue.
+then we loop through while this queue isn't empty
+in the loop we first dequeue the first element of the queue
+then we check for edges with all the unvisited vertices with the dequeued vertex
+then we make the unvisited vertices visited
+then we update the distance
+then we update the parent
+then we push the visited vertices in a queue
+note: only the visited vertices will be in the queue, and once we finish visiting the adjacent vertices of the visited vertices, we pop them out of queue. that means we stop working with them
+then we make the popped vertex black as we are done visiting its adjacents.
+this goes on for a loop.
+thus we get the tree structure embeded in a table
+if we wanted to know the shortest distance between two vertices, we would just call the PrintPath() function.
+
+
+PrintPath(G,s,v)
+
+we have our necessary data from calling the BFS() function embedded in the tables.
+Data: color[], prev[], d[]
+
+we want to print path from s->source to v->destination
+
+if v==s then the both vertex is same and the path is just s 
+if prev[v] is NULL then v is an disconnected vertex. so no path
+else we just recursively do PrintPath(G,s,prev[v])
