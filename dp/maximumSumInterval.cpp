@@ -1,40 +1,58 @@
-#include<bits/stdc++.h>
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <climits>
+
 using namespace std;
 
-vector<int> maxSumInterval(vector<int>& a){
-    int n = a.size();
-    vector<int> dp(n), start(n);
+// Recursive function to print the interval based on the Predecessor array
+void PrintMaxSumInterval(const vector<int>& A, const vector<int>& Prev, int i) {
+    if (i <= 0) return; // Base case for 1-based logic
+    
+    if (Prev[i] > 0) {
+        PrintMaxSumInterval(A, Prev, Prev[i]);
+    }
+    cout << A[i] << " ";
+}
 
-    dp[0] = a[0];
-    start[0] = 0;
+void MaxSumInterval(const vector<int>& A, int n) {
+    // We use n+1 to simulate 1-based indexing from CLRS
+    vector<int> Sum(n + 1, 0);
+    vector<int> Prev(n + 1, 0);
+    
+    int max_val = INT_MIN;
+    int best_i = 0;
 
-    int best = a[0], bestL = 0, bestR = 0;
-
-    for(int i=1;i<n;i++){
-        if(dp[i-1] + a[i] > a[i]){
-            dp[i] = dp[i-1] + a[i];
-            start[i] = start[i-1];
+    for (int i = 1; i <= n; i++) {
+        // Line 3-7 from your image logic:
+        // Check if extending the previous sum is better than starting fresh
+        if (Sum[i-1] + A[i] > A[i]) {
+            Sum[i] = Sum[i-1] + A[i];
+            Prev[i] = i - 1;
         } else {
-            dp[i] = a[i];
-            start[i] = i;
+            Sum[i] = A[i];
+            Prev[i] = 0;
         }
 
-        if(dp[i] > best){
-            best = dp[i];
-            bestL = start[i];
-            bestR = i;
+        // Track the global maximum
+        if (Sum[i] > max_val) {
+            max_val = Sum[i];
+            best_i = i;
         }
     }
 
-    return {best, bestL, bestR};
+    cout << "Maximum Sum: " << max_val << endl;
+    cout << "Interval Elements: ";
+    PrintMaxSumInterval(A, Prev, best_i);
+    cout << endl;
 }
 
-int main(){
-    int n; cin>>n;
-    vector<int> a(n);
-    for(int i=0;i<n;i++) cin>>a[i];
+int main() {
+    // A[0] is a dummy value to keep the array 1-indexed for CLRS style
+    vector<int> A = {0, -2, 1, -3, 4, -1, 2, 1, -5, 4};
+    int n = A.size() - 1;
 
-    auto res = maxSumInterval(a);
-    cout<<"Max Sum = "<<res[0]<<"\n";
-    cout<<"Interval: "<<res[1]<<" to "<<res[2]<<"\n";
+    MaxSumInterval(A, n);
+
+    return 0;
 }
